@@ -71,6 +71,11 @@ QMap<QString, QString> RecursivePluginProvider::discover(QObject* discovery_data
       }
       providers_.append(instance);
     }
+    catch (const std::exception & e)
+    {
+      qCritical("RecursivePluginProvider.discover() loading plugin '%s' failed: %s",
+          it->toStdString().c_str(), e.what());
+    }
     catch (...)
     {
       qCritical("RecursivePluginProvider.discover() loading plugin '%s' failed", it->toStdString().c_str());
