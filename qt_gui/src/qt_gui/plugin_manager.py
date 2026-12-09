@@ -28,9 +28,11 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import os
 import time
 import traceback
 
+from ament_index_python.search_paths import get_search_paths
 from python_qt_binding.QtCore import \
     qCritical, qDebug, QObject, Qt, qWarning, Signal, Slot
 
@@ -138,12 +140,23 @@ class PluginManager(QObject):
         if cache_stamp:
             cache_stamp = float(cache_stamp)
 
-        # wipe cached data when forcing discovery or when cache is to old (or from the future)
+        # plugins are discovered through the ament index, so the cached data is only valid for
+        # the search paths it was discovered with
+        try:
+            search_paths = os.pathsep.join(get_search_paths())
+        except OSError:
+            search_paths = ''
+        cache_search_paths = self._settings.value(
+            'discovery_ament_search_paths', default_value=None)
+
+        # wipe cached data when forcing discovery, when cache is to old (or from the future),
+        # or when it was discovered with different ament search paths
         now = time.time()
         if self._application_context.options.force_discover or \
                 not cache_stamp or \
                 cache_stamp > now or \
-                cache_stamp + PluginManager.discovery_cache_max_age < now:
+                cache_stamp + PluginManager.discovery_cache_max_age < now or \
+                cache_search_paths != search_paths:
             qDebug('PluginManager._discover() force discovery of plugins')
             cache_stamp = None
             for k in discovery_data.all_keys():
@@ -156,6 +169,7 @@ class PluginManager(QObject):
         # store timestamp and newly discovered data
         if not cache_stamp:
             self._settings.set_value('discovery_timestamp', now)
+            self._settings.set_value('discovery_ament_search_paths', search_paths)
 
         return plugin_descriptors
 
