@@ -2,6 +2,11 @@
 Changelog for package qt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.11.2 (2026-12-10)
+-------------------
+* Rediscover plugins when the ament search paths change (`#358 <https://github.com/ros-visualization/qt_gui_core/issues/358>`_) (`#359 <https://github.com/ros-visualization/qt_gui_core/issues/359>`_)
+* Contributors: mergify[bot]
+
 2.11.1 (2026-06-18)
 -------------------
 * Removed dead code, Python 2 to 3 modernization and other fixes (`#333 <https://github.com/ros-visualization/qt_gui_core/issues/333>`_) (`#338 <https://github.com/ros-visualization/qt_gui_core/issues/338>`_)
