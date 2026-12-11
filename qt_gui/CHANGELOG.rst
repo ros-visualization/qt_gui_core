@@ -2,8 +2,8 @@
 Changelog for package qt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.5 (2026-12-11)
+------------------
 * Rediscover plugins when the ament search paths change (`#358 <https://github.com/ros-visualization/qt_gui_core/issues/358>`_)
   Plugins are discovered through the ament index, but the cached discovery
   data was only invalidated by age or --force-discover.  After sourcing a

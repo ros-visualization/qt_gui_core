@@ -2,8 +2,8 @@
 Changelog for package qt_gui_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.5 (2026-12-11)
+------------------
 * qt_gui_core: Improve the error message when C++ recursive loader fails. (`#354 <https://github.com/ros-visualization/qt_gui_core/issues/354>`_)
 * Added missing dependencies (`#349 <https://github.com/ros-visualization/qt_gui_core/issues/349>`_)
 * Clean up qt6 and pkg-config dependencies in qt_gui_cpp (`#350 <https://github.com/ros-visualization/qt_gui_core/issues/350>`_)
