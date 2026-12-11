@@ -33,7 +33,7 @@
 import sys
 
 from python_qt_binding.QtCore import Qt
-from python_qt_binding.QtGui import QColorConstants, QFont
+from python_qt_binding.QtGui import QColorConstants, QFont, QTextCursor
 from python_qt_binding.QtWidgets import QTextEdit
 
 
@@ -105,6 +105,18 @@ class ConsoleTextEdit(QTextEdit):
             self.insertPlainText(self._history[self._history_index])
         return True
 
+    def _get_history_entry(self, command):
+        """
+        Get the history entry of a multi line command.
+
+        By default, each line of the command is a history entry. Override this to
+        recall the command as a single line, if the console supports it.
+
+        :param command: The lines of the command, each one ending with a new line.
+        :return: The history entry, or None to keep one entry for each line.
+        """
+        return None
+
     def _exec_code(self, code):
         raise NotImplementedError
 
@@ -120,6 +132,21 @@ class ConsoleTextEdit(QTextEdit):
         document_length = self.document().characterCount()
         line_start = document_length - block_length
         prompt_position = line_start + prompt_length
+
+        # Typing must not change the text before the prompt, like after Ctrl+A:
+        # only keep the part of the selection after the prompt
+        cursor = self.textCursor()
+        if cursor.hasSelection() and (
+                event.text().isprintable() and event.text() or
+                event.key() in [Qt.Key.Key_Backspace, Qt.Key.Key_Delete]):
+            selection_end = max(cursor.anchor(), cursor.position())
+            if min(cursor.anchor(), cursor.position()) < prompt_position:
+                if selection_end <= prompt_position:
+                    cursor.setPosition(document_length - 1)
+                else:
+                    cursor.setPosition(prompt_position)
+                    cursor.setPosition(selection_end, QTextCursor.MoveMode.KeepAnchor)
+                self.setTextCursor(cursor)
 
         # only handle keys if cursor is in the last line
         if self.textCursor().position() >= prompt_position:
@@ -166,6 +193,11 @@ class ConsoleTextEdit(QTextEdit):
                 else:  # new line was is empty
 
                     if self._multi_line:  # multi line done
+                        history_entry = self._get_history_entry(self._command)
+                        if history_entry is not None:
+                            # replace the lines of the command by this entry
+                            del self._history[:len(self._command.splitlines())]
+                            self._history.insert(0, history_entry)
                         self._exec_with_captured_output(self._command)
                         self._command = ''
                         self._multi_line = False
