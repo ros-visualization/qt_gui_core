@@ -2,6 +2,18 @@
 Changelog for package qt_gui_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* qt_gui_core: Improve the error message when C++ recursive loader fails. (`#354 <https://github.com/ros-visualization/qt_gui_core/issues/354>`_)
+* Added missing dependencies (`#349 <https://github.com/ros-visualization/qt_gui_core/issues/349>`_)
+* Clean up qt6 and pkg-config dependencies in qt_gui_cpp (`#350 <https://github.com/ros-visualization/qt_gui_core/issues/350>`_)
+  qt6-base-dev provides headers and CMake files and is only needed for
+  build and build_export, not at runtime. Conversely, libqt6-widgets is
+  the runtime library package and is already pulled in by qt6-base-dev at
+  build time. Also move pkg-config from build_depend to buildtool_depend.
+  Assisted-by: Gemini 4 Argon <gemini@google.com>
+* Contributors: Alejandro Hernández Cordero, Martin Pecka, Scott K Logan
+
 3.0.4 (2026-10-22)
 ------------------
 * Remove the stale relative 'lib' link directory from qt_gui_cpp_sip (`#346 <https://github.com/ros-visualization/qt_gui_core//issues/346>`_)

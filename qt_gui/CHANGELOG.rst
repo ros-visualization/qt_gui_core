@@ -2,6 +2,22 @@
 Changelog for package qt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Rediscover plugins when the ament search paths change (`#358 <https://github.com/ros-visualization/qt_gui_core/issues/358>`_)
+  Plugins are discovered through the ament index, but the cached discovery
+  data was only invalidated by age or --force-discover.  After sourcing a
+  different workspace, plugins from it would not show up until the cache
+  expired, and cached plugin paths could point into a workspace that is no
+  longer in use.  Store the ament search paths the data was discovered
+  with, and discover again when they differ.
+  The search paths are taken from ament_index_python rather than read
+  from AMENT_PREFIX_PATH directly, so that the comparison matches what
+  plugin discovery itself uses.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Added missing dependencies (`#349 <https://github.com/ros-visualization/qt_gui_core/issues/349>`_)
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette
+
 3.0.4 (2026-10-22)
 ------------------
 * Shut down plugin providers before returning from list modes (`#348 <https://github.com/ros-visualization/qt_gui_core//issues/348>`_)

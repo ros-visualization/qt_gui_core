@@ -2,6 +2,11 @@
 Changelog for package qt_gui_py_common
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Added missing dependencies (`#349 <https://github.com/ros-visualization/qt_gui_core/issues/349>`_)
+* Contributors: Alejandro Hernández Cordero
+
 3.0.4 (2026-10-22)
 ------------------
 
