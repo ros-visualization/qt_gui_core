@@ -28,6 +28,7 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import enum
 import json
 import os
 
@@ -459,6 +460,14 @@ class PerspectiveManager(QObject):
                 except UnicodeDecodeError:
                     characters += ' '
             data['pretty-print'] = characters
+
+        elif isinstance(value, enum.Enum):
+            raw_repr = (
+                f'{value.__class__.__module__}.'
+                f'{value.__class__.__qualname__}({value.value!r})'
+            )
+            data['repr'] = self._strip_qt_binding_prefix(value, raw_repr)
+            data['type'] = 'repr'
 
         else:
             data['repr'] = self._strip_qt_binding_prefix(value, repr(value))
