@@ -55,6 +55,7 @@ class PerspectiveManager(QObject):
     restore_settings_without_plugin_changes_signal = Signal(Settings, Settings)
 
     HIDDEN_PREFIX = '@'
+    DEFAULT_PERSPECTIVE = 'Default'
 
     def __init__(self, settings, application_context):
         super().__init__()
@@ -121,9 +122,15 @@ class PerspectiveManager(QObject):
             if not name.startswith(self.HIDDEN_PREFIX):
                 self._add_perspective_action(name)
 
+    def has_perspective(self, name):
+        """Return whether a perspective with this name exists, or is the default one."""
+        name = str(name.replace('/', '__'))
+        return name == self.DEFAULT_PERSPECTIVE or name in self.perspectives
+
     def set_perspective(self, name, hide_and_without_plugin_changes=False):
         if name is None:
-            name = self._settings_proxy.value('', 'current-perspective', 'Default')
+            name = self._settings_proxy.value(
+                '', 'current-perspective', self.DEFAULT_PERSPECTIVE)
         elif hide_and_without_plugin_changes:
             name = self.HIDDEN_PREFIX + name
         self.switch_perspective(name, save_before=not hide_and_without_plugin_changes,
