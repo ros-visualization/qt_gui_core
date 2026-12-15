@@ -28,6 +28,7 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import enum
 import json
 import os
 
@@ -451,7 +452,7 @@ class PerspectiveManager(QObject):
             data['pretty-print'] = characters
 
         else:
-            data['repr'] = self._strip_qt_binding_prefix(value, repr(value))
+            data['repr'] = self._repr_value(value)
             data['type'] = 'repr'
 
         # verify that serialized data can be deserialized correctly
@@ -462,6 +463,26 @@ class PerspectiveManager(QObject):
                 type(value))
 
         return data
+
+    def _repr_value(self, value):
+        """Return a representation of the value which can be passed to `eval()`."""
+        if isinstance(value, enum.Enum):
+            # the repr() of Qt6 enums (e.g. <ToolBarArea.BottomToolBarArea: 8>) is not evaluable
+            raw_repr = (
+                f'{value.__class__.__module__}.'
+                f'{value.__class__.__qualname__}({value.value!r})'
+            )
+            return self._strip_qt_binding_prefix(value, raw_repr)
+        # recurse into containers since repr() uses the repr() of the items
+        if type(value) is list:
+            return '[%s]' % ', '.join(self._repr_value(v) for v in value)
+        if type(value) is tuple:
+            items = ', '.join(self._repr_value(v) for v in value)
+            return '(%s,)' % items if len(value) == 1 else '(%s)' % items
+        if type(value) is dict:
+            return '{%s}' % ', '.join(
+                '%s: %s' % (self._repr_value(k), self._repr_value(v)) for k, v in value.items())
+        return self._strip_qt_binding_prefix(value, repr(value))
 
     def _strip_qt_binding_prefix(self, obj, data):
         """Strip binding specific prefix from type string."""
