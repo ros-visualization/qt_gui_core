@@ -28,6 +28,7 @@
 # ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import os
 import webbrowser
 
 from catkin_pkg.package import InvalidPackage, parse_package
@@ -44,7 +45,9 @@ class HelpProvider(QObject):
     @Slot(object)
     def plugin_help_request(self, plugin_descriptor):
         package_name = plugin_descriptor.attributes()['package_name']
-        package_path = get_package_path(package_name)
+        # get_package_path() returns the install prefix; the package.xml is
+        # installed in share/<package_name>.
+        package_path = os.path.join(get_package_path(package_name), 'share', package_name)
         try:
             package = parse_package(package_path)
         except (InvalidPackage, IOError):
