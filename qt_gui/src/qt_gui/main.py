@@ -101,7 +101,8 @@ class Main:
 
             common_group.add_argument(
                 '-p', '--perspective', dest='perspective', type=str, metavar='PERSPECTIVE',
-                help='start with this named perspective')
+                help='start with this named perspective, which must exist '
+                     '(see --list-perspectives)')
             common_group.add_argument(
                 '--perspective-file', dest='perspective_file', type=str,
                 metavar='PERSPECTIVE_FILE', help='start with a perspective loaded from a file')
@@ -519,6 +520,17 @@ class Main:
                 plugin_provider.shutdown()
                 app.sendPostedEvents()
                 return 0
+
+            if self._options.perspective is not None and \
+                    not perspective_manager.has_perspective(self._options.perspective):
+                # do not create a new empty perspective for a misspelled name
+                print('qt_gui_main() found no perspective named "%s"' % self._options.perspective)
+                visible = sorted(name for name in perspective_manager.perspectives
+                                 if not name.startswith(perspective_manager.HIDDEN_PREFIX))
+                print('available perspectives: %s' % (', '.join(visible) or '(none)'))
+                plugin_provider.shutdown()
+                app.sendPostedEvents()
+                return 1
         else:
             perspective_manager = None
 
