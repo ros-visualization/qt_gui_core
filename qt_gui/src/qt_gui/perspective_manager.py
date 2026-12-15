@@ -419,7 +419,10 @@ class PerspectiveManager(QObject):
             self._convert_values(groups[group], convert_function)
 
     def _import_value(self, value):
+        # binding independent module names used by the serialized values
         import QtCore  # noqa: F401
+        import QtGui  # noqa: F401
+        import QtWidgets  # noqa: F401
         if value['type'] == 'repr':
             return eval(value['repr'])
         elif value['type'] == 'repr(QByteArray.hex)':
@@ -475,7 +478,7 @@ class PerspectiveManager(QObject):
     def _strip_qt_binding_prefix(self, obj, data):
         """Strip binding specific prefix from type string."""
         parts = obj.__class__.__module__.split('.')
-        if len(parts) > 1 and parts[1] == 'QtCore':
+        if len(parts) > 1 and parts[1] in ('QtCore', 'QtGui', 'QtWidgets'):
             prefix = '.'.join(parts[:2])
-            data = data.replace(prefix, 'QtCore', 1)
+            data = data.replace(prefix, parts[1], 1)
         return data
