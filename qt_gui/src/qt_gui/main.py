@@ -45,7 +45,10 @@ class Main:
     def __init__(self, qtgui_path, invoked_filename=None, settings_filename=None):
         self._qtgui_path = qtgui_path
         if invoked_filename is None:
-            invoked_filename = os.path.abspath(__file__)
+            # use the name of the program that was run (for example rqt or
+            # rqt_image_view) in the help and error messages
+            invoked_filename = sys.argv[0] if sys.argv and sys.argv[0] else \
+                os.path.abspath(__file__)
         Main.main_filename = invoked_filename
         if settings_filename is None:
             settings_filename = 'qt_gui'
@@ -123,7 +126,7 @@ class Main:
         if not standalone:
             common_group.add_argument(
                 '--args', dest='plugin_args', nargs='*', type=str,
-                help='arbitrary arguments which are passes to the plugin '
+                help='arbitrary arguments which are passed to the plugin '
                      '(only with -s, --command-start-plugin or --embed-plugin). '
                      'It must be the last option since it collects all following options.')
 
@@ -277,8 +280,8 @@ class Main:
 
             if self._options.freeze_layout and not self._options.lock_perspective:
                 raise RuntimeError(
-                    'Option --freeze_layout can only be used together with the '
-                    '--lock_perspective option')
+                    'Option --freeze-layout can only be used together with the '
+                    '--lock-perspective option')
 
             list_options = (self._options.list_perspectives, self._options.list_plugins)
             list_options_set = [opt for opt in list_options if opt is not False]
@@ -461,7 +464,9 @@ class Main:
             if self._options.clear_config:
                 settings.clear()
 
-            main_window = MainWindow(help_text)
+            # the help text refers to the menus, which are hidden when the
+            # perspective is locked
+            main_window = MainWindow(None if self._options.lock_perspective else help_text)
             if self._options.on_top:
                 main_window.setWindowFlags(Qt.WindowType.WindowStaysOnTopHint)
 
