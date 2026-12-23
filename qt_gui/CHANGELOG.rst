@@ -2,6 +2,11 @@
 Changelog for package qt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Serialize Qt6 enum.Enum values when exporting perspectives (`#362 <https://github.com/ros-visualization/qt_gui_core/issues/362>`_)
+* Contributors: Adrian Brandemuehl
+
 3.0.5 (2026-12-11)
 ------------------
 * Rediscover plugins when the ament search paths change (`#358 <https://github.com/ros-visualization/qt_gui_core/issues/358>`_)
