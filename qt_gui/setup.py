@@ -4,7 +4,7 @@ package_name = 'qt_gui'
 
 setup(
     name=package_name,
-    version='3.0.5',
+    version='3.0.6',
     packages=[package_name],
     package_dir={'': 'src'},
     data_files=[
