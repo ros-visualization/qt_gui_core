@@ -2,8 +2,8 @@
 Changelog for package qt_gui
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.11.3 (2026-12-23)
+-------------------
 * Serialize Qt6 enum.Enum values when exporting perspectives (`#362 <https://github.com/ros-visualization/qt_gui_core/issues/362>`_) (`#366 <https://github.com/ros-visualization/qt_gui_core/issues/366>`_)
   (cherry picked from commit f6c83bce40403453754f40aced885e9ac27ab375)
   Co-authored-by: Adrian Brandemuehl <abrandemuehl@theaiinstitute.com>
